@@ -39,7 +39,7 @@ def main():
     with open(OUTPUT, "wb") as dst:
         dst.write(data)
 
-    src_hash = hashlib.sha256(data).hexdigest()
+    src_hash = sha256_hex(SOURCE)
     dst_hash = sha256_hex(OUTPUT)
     if src_hash != dst_hash:
         print("error: output hash does not match source", file=sys.stderr)
